@@ -1,0 +1,60 @@
+flowchart TB
+%% === Контекстная диаграмма ABM-экосистемы (мультитенантная CRM) ===
+
+%% --- Уровень пользователей ---
+    subgraph USERS[Пользователи]
+        direction TB
+        U1([Sales / Account / Traffic / Legal / Support])
+    end
+
+%% --- Уровень CRM (мультитенантность) ---
+subgraph CRM_TENANTS[CRM 'мультитенантная архитектура']
+direction LR
+CRM_A[(CRM — Юнит A)]
+CRM_B[(CRM — Юнит B)]
+CRM_C[(CRM — Юнит C)]
+end
+
+%% --- Внешние системы ---
+subgraph EXT[Внешние инстансы]
+direction LR
+TM[(TaskManager)]
+MP[(MediaPush)]
+DMS[(Документооборот / ЭДО)]
+BI[(BI / DWH)]
+end
+
+%% --- Взаимодействия пользователей с CRM ---
+U1 -->|Работа с лидами, сделками, КП| CRM_A
+U1 -->|Работа по клиентам юнита B| CRM_B
+U1 -->|Работа по клиентам юнита C| CRM_C
+
+%% --- Связи между CRM и внешними системами ---
+CRM_A -->|Создание и обновление задач| TM
+CRM_B -->|Создание и обновление задач| TM
+CRM_C -->|Создание и обновление задач| TM
+
+CRM_A -->|Медиапланы, статусы кампаний| MP
+CRM_B -->|Медиапланы, статусы кампаний| MP
+CRM_C -->|Медиапланы, статусы кампаний| MP
+
+CRM_A -->|Договоры, подписи, статусы| DMS
+CRM_B -->|Договоры, подписи, статусы| DMS
+CRM_C -->|Договоры, подписи, статусы| DMS
+
+CRM_A -->|Выгрузка данных, SLA, показатели| BI
+CRM_B -->|Выгрузка данных, SLA, показатели| BI
+CRM_C -->|Выгрузка данных, SLA, показатели| BI
+
+%% --- Дополнительные потоки между внешними системами ---
+MP -->|Метрики кампаний, расходы| BI
+TM -->|События задач, SLA| BI
+DMS -->|Договоры и суммы| BI
+
+%% --- Визуальные настройки ---
+classDef system fill:#e9f5ff,stroke:#3a78b3,stroke-width:1px;
+classDef user fill:#fff5e1,stroke:#c97d00,stroke-width:1px;
+classDef ext fill:#eef8f0,stroke:#3b873e,stroke-width:1px;
+class CRM_A,CRM_B,CRM_C system;
+class U1 user;
+class TM,MP,DMS,BI ext;

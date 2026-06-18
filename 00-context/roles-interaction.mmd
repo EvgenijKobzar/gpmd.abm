@@ -1,0 +1,18 @@
+flowchart LR
+    C[Клиент] -->|Бриф/ожидания| S[Sales-manager]
+    PS[Pre-sales] -->|ICP A/B лиды| S
+    S -->|Задача/бриф| AM[Account-manager]
+    AM -->|Постановка задач/метрики| TM[Traffic-manager]
+    AM -->|Медиаплан| S
+    S -->|Презентация/КП| C
+    S --> DO[Документооборот]
+    DO --> LEG[Юр. отдел]
+    LEG --> ERIR[ОРД→ЕРИР]
+TM --> CAMP[Размещения/оптимизация]
+CAMP --> AM
+AM --> S
+S --> C
+Q[ОКК] -.->|Контроль SLA/CRM/юридики| S
+Q -.-> AM
+Q -.-> LEG
+SUP[Поддержка] <--> C

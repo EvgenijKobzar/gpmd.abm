@@ -1,0 +1,37 @@
+sequenceDiagram
+    participant PS as Pre-sales
+    participant S as Sales
+    participant AM as Account
+    participant TM as Traffic
+    participant DO as Документооборот
+    participant LEG as Юр. отдел
+    participant ORD as ОРД
+    participant ER as ЕРИР
+    participant QA as ОКК
+
+    PS->>S: Передаёт ICP A/B лид
+    S->>S: Квалификация (BANT)
+    alt Малый чек
+        S->>S: Простое КП, акцепт оферты
+        S->>LEG: Данные для регистрации
+        LEG->>ORD: Передача сведений
+        ORD->>ER: Регистрация
+        ER-->>LEG: ID ЕРИР
+        S->>S: Запуск и мини-отчёт
+        QA->>S: Аудит коммуникаций/CRM/ЕРИР
+    else Стандартный проект
+        S->>AM: Бриф
+        AM->>TM: Задачи на расчёты
+        TM-->>AM: Охваты/CPM/KPI
+        AM-->>S: Итоговый медиаплан
+        S->>DO: Запрос договора по КП
+        DO->>LEG: Юр.проверка
+        LEG-->>DO: Ок договор
+        DO->>S: Подписание (бумага/ЭДО)
+        LEG->>ORD: Сведения о рекламе
+        ORD->>ER: Регистрация
+        ER-->>LEG: ID ЕРИР
+        TM->>TM: Запуск кампаний
+        AM-->>S: Отчёт по KPI
+        QA->>AM: Аудит SLA/CRM/юр.
+    end
